@@ -1,72 +1,59 @@
-{
-    filters:
-    {
-        markdown: function (text)
-        {
-            var marked = require("marked");
-            var renderer = new marked.Renderer();
-            // var highlight = require('highlight.js').highlight;
-            var runkitRegExp = /^<!--\s*runkit:endpoint((.|\n)*)-->(.|\n)*$/;
-            var runkitContext = { options: '{}', activated: false };
+const marked = require('marked')
+const runkitMarker = /^<!--\s*runkit:endpoint.*-->.*$/su
+let exampleCount = 0
 
-            renderer.code = function(code, lang, escaped) {
+const filters = { markdown }
+module.exports = { filters }
 
-                if (!global.exampleCount)
-                    global.exampleCount = 0;
+function markdown(text) {
+  const renderer = new marked.Renderer()
+  let interactive = false
 
-                // var out = highlight(lang, code).value || code;
-                var out = code
-                var escaped = out !== code ? out : escapeCode(out, true);
-                var id = "example-" + (global.exampleCount++);
+  renderer.html = html => {
+    if (runkitMarker.test(html)) interactive = true
+    return html
+  }
 
-                var script = runkitContext.activated ? "<script>(" + endpoint + ")(\"" + id + "\")</script>" : "";
+  renderer.code = (code, lang) => {
+    const example = renderExample(code, lang, interactive)
+    interactive = false
+    return example
+  }
 
-                runkitContext.activated = false;
+  const output = marked(text, { renderer })
+  return output
+}
 
-                return "<div id = \"" + id + "\"><pre><code class = \"lang-" + lang + "\">" + escaped + "</code></pre></div>" + script;
-            };
+function renderExample(code, lang, interactive) {
+  const id = `example-${exampleCount}`
+  exampleCount += 1
+  const escaped = escapeCode(code)
+  const script = interactive ? `<script>(${endpoint})("${id}")</script>` : ''
+  const html = `<div id = "${id}"><pre><code class = "lang-${lang}">${escaped}</code></pre></div>${script}`
+  return html
+}
 
-            renderer.html = function(text) {
-                var result = runkitRegExp.exec(text);
+function escapeCode(code) {
+  const escaped = code.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  const quoted = escaped.replaceAll('"', '&quot;').replaceAll("'", '&#39;')
+  return quoted
+}
 
-                if (!result) return text;
+// This function is embedded in the page and runs in the browser.
+function endpoint(id, count = 0) {
+  if (!window.RunKit) {
+    if (count < 20) setTimeout(endpoint, 500, id, count + 1)
+    return
+  }
 
-                runkitContext.activated = true;
-
-                return text;
-            };
-
-            return marked(text, { renderer: renderer });
-
-            function endpoint(id, count) {
-            
-                if (!window.RunKit)
-                    if (typeof count === "undefined" || count < 20)
-                        return setTimeout(endpoint, 500, id, count || 0 + 1);
-                    else
-                        return;
-
-                var parent = document.getElementById(id);
-                var source = parent.textContent;
-                
-                parent.innerHTML = "";
-
-                RunKit.createNotebook({
-                    element: parent,
-                    nodeVersion: "8.x.x",
-                    source: source,
-                    mode: "endpoint"
-                });
-            }
-            
-            function escapeCode(code) {
-              return code
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-            }
-        }
-    }
+  const parent = document.querySelector(`#${id}`)
+  const source = parent.textContent
+  parent.dataset.runkitSource = source
+  parent.replaceChildren()
+  window.RunKit.createNotebook({
+    element: parent,
+    nodeVersion: '8.x.x',
+    source,
+    mode: 'endpoint'
+  })
 }

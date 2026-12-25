@@ -1,9 +1,9 @@
-
-document.addEventListener('click', function(e){
-  if (e.target.nodeName == 'A') {
-    analytics.track('Click', {
-      name: e.target.textContent,
-      href: e.target.href
-    });
-  }
-}, true);
+document.addEventListener(
+  'click',
+  ({ target }) => {
+    if (target.nodeName !== 'A') return
+    const { textContent: name, href } = target
+    window.analytics.track('Click', { name, href })
+  },
+  true
+)

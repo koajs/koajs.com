@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><title>Koa - next generation web framework for node.js</title><link rel="stylesheet" href="public/style.css"><link rel="stylesheet" href="public/icons/css/slate.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Italiana&amp;subset=latin"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.10.0/styles/github.min.css"><meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1.0, maximum-scale=1.0"><script>window.analytics=window.analytics||[],window.analytics.methods=["identify","group","track","page","pageview","alias","ready","on","once","off","trackLink","trackForm","trackClick","trackSubmit"],window.analytics.factory=function(t){return function(){var a=Array.prototype.slice.call(arguments);return a.unshift(t),window.analytics.push(a),window.analytics}};for(var i=0;i<window.analytics.methods.length;i++){var key=window.analytics.methods[i];window.analytics[key]=window.analytics.factory(key)}window.analytics.load=function(t){if(!document.getElementById("analytics-js")){var a=document.createElement("script");a.type="text/javascript",a.id="analytics-js",a.async=!0,a.src=("https:"===document.location.protocol?"https://":"http://")+"cdn.segment.io/analytics.js/v1/"+t+"/analytics.min.js";var n=document.getElementsByTagName("script")[0];n.parentNode.insertBefore(a,n)}},window.analytics.SNIPPET_VERSION="2.0.9",
+<!DOCTYPE html><html><head><title>Koa - next generation web framework for node.js</title><link rel="stylesheet" href="public/style.css"><link rel="stylesheet" href="public/icons/css/slate.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Italiana&amp;subset=latin"><meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1.0, maximum-scale=1.0"><script>window.analytics=window.analytics||[],window.analytics.methods=["identify","group","track","page","pageview","alias","ready","on","once","off","trackLink","trackForm","trackClick","trackSubmit"],window.analytics.factory=function(t){return function(){var a=Array.prototype.slice.call(arguments);return a.unshift(t),window.analytics.push(a),window.analytics}};for(var i=0;i<window.analytics.methods.length;i++){var key=window.analytics.methods[i];window.analytics[key]=window.analytics.factory(key)}window.analytics.load=function(t){if(!document.getElementById("analytics-js")){var a=document.createElement("script");a.type="text/javascript",a.id="analytics-js",a.async=!0,a.src=("https:"===document.location.protocol?"https://":"http://")+"cdn.segment.io/analytics.js/v1/"+t+"/analytics.min.js";var n=document.getElementsByTagName("script")[0];n.parentNode.insertBefore(a,n)}},window.analytics.SNIPPET_VERSION="2.0.9",
 window.analytics.load("9u0xff0b3k");
-window.analytics.page();</script><script src="stats.js"></script><script src="https://embed.runkit.com" async defer></script></head><body><section id="top"><div id="menu"><a id="toggle" href="#"><i class="icon-menu"></i></a><ul><li><a href="#introduction">Introduction</a></li><li><a href="#application">Application</a></li><li><a href="#context">Context</a></li><li><a href="#request">Request</a></li><li><a href="#response">Response</a></li><li><a href="#links">Links</a></li></ul></div><div id="heading"><div id="logo">Koa</div><div id="tagline">next generation web framework for node.js</div></div></section><section><div class="content"><h1 id="introduction">Introduction</h1><p>Koa is a new web framework designed by the team behind Express,
+window.analytics.page();</script><script src="stats.js"></script><script src="public/search.js" defer></script><script src="https://embed.runkit.com" async defer></script></head><body><section id="top"><button id="search-toggle" type="button" aria-label="Search Koa docs" aria-keyshortcuts="/" aria-haspopup="dialog" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg></button><dialog id="search" aria-label="Search Koa docs" closedby="any"><form method="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg><input type="text" role="combobox" aria-controls="search-results" aria-expanded="true" aria-autocomplete="list" placeholder="Search documentation..." aria-label="Search Koa docs" autocomplete="off" spellcheck="false" autofocus><button type="submit" aria-label="Close search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></form><div class="search-list"><output></output><div id="search-results" role="listbox" aria-label="Documentation sections"></div></div><template id="search-row"><div class="search-item" role="option" aria-selected="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8M8 16h6"></path></svg><div><span></span><small></small></div></div></template></dialog><div id="menu"><a id="toggle" href="#"><i class="icon-menu"></i></a><ul><li><a href="#introduction">Introduction</a></li><li><a href="#application">Application</a></li><li><a href="#context">Context</a></li><li><a href="#request">Request</a></li><li><a href="#response">Response</a></li><li><a href="#links">Links</a></li></ul></div><div id="heading"><div id="logo">Koa</div><div id="tagline">next generation web framework for node.js</div></div></section><section><div class="content"><h1 id="introduction">Introduction</h1><p>Koa is a new web framework designed by the team behind Express,
 which aims to be a smaller, more expressive, and more robust foundation
 for web applications and APIs. By leveraging async functions, Koa allows you
 to ditch callbacks and greatly increase error-handling. Koa does not bundle any
@@ -30,26 +30,23 @@ app.use(async ctx =&gt; {
   ctx.body = &#39;Hello World&#39;;
 });
 
-app.listen(3000);</code></pre></div><script>(function endpoint(id, count) {
-            
-                if (!window.RunKit)
-                    if (typeof count === "undefined" || count < 20)
-                        return setTimeout(endpoint, 500, id, count || 0 + 1);
-                    else
-                        return;
+app.listen(3000);</code></pre></div><script>(function endpoint(id, count = 0) {
+  if (!window.RunKit) {
+    if (count < 20) setTimeout(endpoint, 500, id, count + 1)
+    return
+  }
 
-                var parent = document.getElementById(id);
-                var source = parent.textContent;
-                
-                parent.innerHTML = "";
-
-                RunKit.createNotebook({
-                    element: parent,
-                    nodeVersion: "8.x.x",
-                    source: source,
-                    mode: "endpoint"
-                });
-            })("example-1")</script><h2 id="cascading">Cascading</h2>
+  const parent = document.querySelector(`#${id}`)
+  const source = parent.textContent
+  parent.dataset.runkitSource = source
+  parent.replaceChildren()
+  window.RunKit.createNotebook({
+    element: parent,
+    nodeVersion: '8.x.x',
+    source,
+    mode: 'endpoint'
+  })
+})("example-1")</script><h2 id="cascading">Cascading</h2>
 <p>  Koa middleware cascade in a more traditional way as you may be used to with similar tools -
   this was previously difficult to make user friendly with Node&#39;s use of callbacks.
   However with async functions we can achieve &quot;true&quot; middleware. Contrasting Connect&#39;s implementation which
@@ -87,26 +84,23 @@ app.use(async ctx =&gt; {
   ctx.body = &#39;Hello World&#39;;
 });
 
-app.listen(3000);</code></pre></div><script>(function endpoint(id, count) {
-            
-                if (!window.RunKit)
-                    if (typeof count === "undefined" || count < 20)
-                        return setTimeout(endpoint, 500, id, count || 0 + 1);
-                    else
-                        return;
+app.listen(3000);</code></pre></div><script>(function endpoint(id, count = 0) {
+  if (!window.RunKit) {
+    if (count < 20) setTimeout(endpoint, 500, id, count + 1)
+    return
+  }
 
-                var parent = document.getElementById(id);
-                var source = parent.textContent;
-                
-                parent.innerHTML = "";
-
-                RunKit.createNotebook({
-                    element: parent,
-                    nodeVersion: "8.x.x",
-                    source: source,
-                    mode: "endpoint"
-                });
-            })("example-2")</script><h2 id="settings">Settings</h2>
+  const parent = document.querySelector(`#${id}`)
+  const source = parent.textContent
+  parent.dataset.runkitSource = source
+  parent.replaceChildren()
+  window.RunKit.createNotebook({
+    element: parent,
+    nodeVersion: '8.x.x',
+    source,
+    mode: 'endpoint'
+  })
+})("example-2")</script><h2 id="settings">Settings</h2>
 <p>  Application settings are properties on the <code>app</code> instance, currently
   the following are supported:</p>
 <ul>
@@ -828,6 +822,6 @@ ctx.body = &#39;Redirecting to shopping cart&#39;;</code></pre></div><h3 id="res
 <p>  Flush any set headers to the client. This is a proxy for <a href="https://nodejs.org/api/http.html#requestflushheaders"><code>res.flushHeaders()</code></a></p>
 <h3 id="response-writable">response.writable</h3>
 <p>  A boolean that indicates whether the response is still writable. </p>
-</div></section><section><div class="content"><h1 id="sponsor">Sponsor</h1><p><a href="https://apex.sh/ping">Apex Ping </a>is a beautiful uptime monitoring solution for websites and APIs, by one of the original authors of Koa.</p><a href="https://apex.sh/ping"><img src="https://apex-inc.imgix.net/images/products/apex-ping/marketing/overview.png?auto=format&amp;w=1400"></a></div></section><section><div class="content"><h1 id="links">Links</h1><p>Community links to discover third-party middleware for Koa, full runnable examples,
+</div></section><section><div class="content"><h1 id="links">Links</h1><p>Community links to discover third-party middleware for Koa, full runnable examples,
 thorough guides and more! If you have questions join us in IRC!
-</p><ul><li><a href="https://github.com/koajs/koa">GitHub repository</a></li><li><a href="https://github.com/koajs/examples">Examples</a></li><li><a href="https://github.com/koajs/koa/wiki">Middleware</a></li><li><a href="https://github.com/koajs/koa/wiki">Wiki</a></li><li><a href="https://groups.google.com/forum/#!forum/koajs">Mailing list</a></li><li><a href="https://github.com/koajs/koa/blob/master/docs/guide.md">Guide</a></li><li><a href="https://github.com/koajs/koa/blob/master/docs/faq.md">FAQ</a></li><li><strong>#koajs</strong> on freenode</li></ul></div></section></body></html>
+</p><ul><li><a href="https://github.com/koajs/koa">GitHub repository</a></li><li><a href="https://github.com/koajs/examples">Examples</a></li><li><a href="https://github.com/koajs/koa/wiki">Middleware</a></li><li><a href="https://github.com/koajs/koa/wiki">Wiki</a></li><li><a href="https://groups.google.com/forum/#!forum/koajs">Mailing list</a></li><li><a href="https://github.com/koajs/koa/blob/master/docs/guide.md">Guide</a></li><li><a href="https://github.com/koajs/koa/blob/master/docs/faq.md">FAQ</a></li><li><strong>#koajs</strong> on freenode</li></ul></div></section><section><div class="content" id="sponsor"><h1 id="sponsors">Sponsors</h1><p>Get your logo on Koa’s GitHub README with a link to your site.</p><a href="https://opencollective.com/koajs"><img src="https://opencollective.com/koajs/sponsors.svg?width=750&amp;button=false" alt="Koa sponsors on Open Collective" loading="lazy"></a><a class="support-button" href="https://opencollective.com/koajs/contribute/sponsors-188/checkout">Become a sponsor</a><h1 id="backers">Backers</h1><p>Support Koa’s development with a monthly donation.</p><a href="https://opencollective.com/koajs"><img src="https://opencollective.com/koajs/backers.svg?width=750&amp;button=false" alt="Koa backers on Open Collective" loading="lazy"></a><a class="support-button" href="https://opencollective.com/koajs/contribute/backers-187/checkout">Become a backer</a></div></section></body></html>

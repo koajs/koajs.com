@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+validate_commit() {
+  if git diff --quiet --; then
+    exec npm run validate
+  fi
+  printf '%s\n' 'Stage or set aside unstaged changes before committing.' >&2
+  exit 1
+}
+
+validate_commit

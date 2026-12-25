@@ -3,11 +3,27 @@
   "private": true,
   "version": "0.0.1",
   "description": "the koa website",
+  "scripts": {
+    "dev": "node dev.js",
+    "prepare": "npm run setup",
+    "setup": "node scripts/hooks.js",
+    "lint": "oxlint",
+    "lint:fix": "npm run lint -- --fix",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "validate": "npm run lint && npm run format:check"
+  },
   "dependencies": {
-    "highlight.js": "^9.14.2",
     "marked": "~0.3.17",
     "pug": "^2.0.0-rc.2",
     "pug-cli": "^1.0.0-alpha6",
     "stdin": "0.0.1"
+  },
+  "devDependencies": {
+    "koa": "3.3.1",
+    "koa-static": "5.0.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-plugin-legibility": "0.0.5"
   }
 }

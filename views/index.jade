@@ -5,16 +5,40 @@ html
     link(rel='stylesheet', href='public/style.css')
     link(rel='stylesheet', href='public/icons/css/slate.css')
     link(rel='stylesheet', href='https://fonts.googleapis.com/css?family=Italiana&subset=latin')
-    link(rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.10.0/styles/github.min.css')
     meta(name='viewport', content='user-scalable=no, width=device-width, initial-scale=1.0, maximum-scale=1.0')
     script.
       window.analytics=window.analytics||[],window.analytics.methods=["identify","group","track","page","pageview","alias","ready","on","once","off","trackLink","trackForm","trackClick","trackSubmit"],window.analytics.factory=function(t){return function(){var a=Array.prototype.slice.call(arguments);return a.unshift(t),window.analytics.push(a),window.analytics}};for(var i=0;i<window.analytics.methods.length;i++){var key=window.analytics.methods[i];window.analytics[key]=window.analytics.factory(key)}window.analytics.load=function(t){if(!document.getElementById("analytics-js")){var a=document.createElement("script");a.type="text/javascript",a.id="analytics-js",a.async=!0,a.src=("https:"===document.location.protocol?"https://":"http://")+"cdn.segment.io/analytics.js/v1/"+t+"/analytics.min.js";var n=document.getElementsByTagName("script")[0];n.parentNode.insertBefore(a,n)}},window.analytics.SNIPPET_VERSION="2.0.9",
       window.analytics.load("9u0xff0b3k");
       window.analytics.page();
     script(src='stats.js')
+    script(src='public/search.js' defer)
     script(src="https://embed.runkit.com", async, defer)
   body
     section#top
+      mixin searchIcon(size)
+        svg(width=size height=size viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true')
+          circle(cx='11' cy='11' r='8')
+          path(d='m21 21-4.35-4.35')
+      button#search-toggle(type='button' aria-label='Search Koa docs' aria-keyshortcuts='/' aria-haspopup='dialog' hidden)
+        +searchIcon(14)
+      dialog#search(aria-label='Search Koa docs' closedby='any')
+        form(method='dialog')
+          +searchIcon(18)
+          input(type='text' role='combobox' aria-controls='search-results' aria-expanded='true' aria-autocomplete='list'
+            placeholder='Search documentation...' aria-label='Search Koa docs' autocomplete='off' spellcheck='false' autofocus)
+          button(type='submit' aria-label='Close search')
+            svg(width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true')
+              path(d='M6 6l12 12M18 6 6 18')
+        .search-list
+          output
+          #search-results(role='listbox' aria-label='Documentation sections')
+        template#search-row
+          .search-item(role='option' aria-selected='false')
+            svg(width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true')
+              path(d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8M8 16h6')
+            div
+              span
+              small
       #menu
         a#toggle(href='#'): i.icon-menu
         ul
@@ -58,17 +82,6 @@ html
 
     section
       .content
-        h1#sponsor Sponsor
-        p
-          a(href='https://apex.sh/ping').
-            Apex Ping 
-          | is a beautiful uptime monitoring solution for websites and APIs, by one of the original authors of Koa.
-
-        a(href='https://apex.sh/ping')
-          img(src='https://apex-inc.imgix.net/images/products/apex-ping/marketing/overview.png?auto=format&w=1400')
-
-    section
-      .content
         h1#links Links
         p.
           Community links to discover third-party middleware for Koa, full runnable examples,
@@ -84,3 +97,19 @@ html
           li: a(href='https://github.com/koajs/koa/blob/master/docs/faq.md') FAQ
           li: <strong>#koajs</strong> on freenode
 
+    section
+      .content#sponsor
+        - const collective = 'https://opencollective.com/koajs'
+        mixin supporterLogos(group)
+          a(href=collective)
+            img(src=collective + '/' + group + '.svg?width=750&button=false' alt='Koa ' + group + ' on Open Collective' loading='lazy')
+
+        h1#sponsors Sponsors
+        p Get your logo on Koa’s GitHub README with a link to your site.
+        +supporterLogos('sponsors')
+        a.support-button(href=collective + '/contribute/sponsors-188/checkout') Become a sponsor
+
+        h1#backers Backers
+        p Support Koa’s development with a monthly donation.
+        +supporterLogos('backers')
+        a.support-button(href=collective + '/contribute/backers-187/checkout') Become a backer

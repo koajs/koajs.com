@@ -4,22 +4,20 @@
  * Module dependencies.
  */
 
-var stdin = require('stdin');
+const { log } = require('node:console')
+const stdin = require('stdin')
 
 // rewrite
 
-stdin(function(str){
-  str = links(str);
-  console.log(str);
-});
+stdin(str => log(links(str)))
 
 /**
  * Fix links so they target anchors.
  */
 
 function links(str) {
-  str = str.replace(/context\.md/g, '#context');
-  str = str.replace(/request\.md/g, '#request');
-  str = str.replace(/response\.md/g, '#response');
-  return str;
+  const context = str.replaceAll('context.md', '#context')
+  const request = context.replaceAll('request.md', '#request')
+  const response = request.replaceAll('response.md', '#response')
+  return response
 }

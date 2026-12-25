@@ -14,10 +14,8 @@
     "validate": "npm run lint && npm run format:check"
   },
   "dependencies": {
-    "marked": "~0.3.17",
-    "pug": "^2.0.0-rc.2",
-    "pug-cli": "^1.0.0-alpha6",
-    "stdin": "0.0.1"
+    "marked": "~18.4.4",
+    "pug": "^3.0.4"
   },
   "devDependencies": {
     "koa": "3.3.1",

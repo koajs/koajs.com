@@ -1,4 +1,4 @@
-const marked = require('marked')
+const { marked } = require('marked')
 const runkitMarker = /^<!--\s*runkit:endpoint.*-->.*$/su
 let exampleCount = 0
 
@@ -9,19 +9,27 @@ function markdown(text) {
   const renderer = new marked.Renderer()
   let interactive = false
 
-  renderer.html = html => {
+  renderer.heading = renderHeading
+  renderer.html = ({ text: html }) => {
     if (runkitMarker.test(html)) interactive = true
     return html
   }
 
-  renderer.code = (code, lang) => {
+  renderer.code = ({ text: code, lang }) => {
     const example = renderExample(code, lang, interactive)
     interactive = false
     return example
   }
 
-  const output = marked(text, { renderer })
+  const output = marked.parse(text, { renderer })
   return output
+}
+
+function renderHeading({ depth, text, tokens }) {
+  const id = text.toLowerCase().replaceAll(/\W+/gu, '-')
+  const title = this.parser.parseInline(tokens)
+  const html = `<h${depth} id="${id}">${title}</h${depth}>\n`
+  return html
 }
 
 function renderExample(code, lang, interactive) {
@@ -29,7 +37,8 @@ function renderExample(code, lang, interactive) {
   exampleCount += 1
   const escaped = escapeCode(code)
   const script = interactive ? `<script>(${endpoint})("${id}")</script>` : ''
-  const html = `<div id = "${id}"><pre><code class = "lang-${lang}">${escaped}</code></pre></div>${script}`
+  const language = escapeCode(lang ?? '')
+  const html = `<div id = "${id}"><pre><code class = "lang-${language}">${escaped}</code></pre></div>${script}`
   return html
 }
 
@@ -39,7 +48,6 @@ function escapeCode(code) {
   return quoted
 }
 
-// This function is embedded in the page and runs in the browser.
 function endpoint(id, count = 0) {
   if (!window.RunKit) {
     if (count < 20) setTimeout(endpoint, 500, id, count + 1)

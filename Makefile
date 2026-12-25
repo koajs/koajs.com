@@ -1,36 +1,15 @@
+SHELL := /bin/bash
+RAW := https://raw.githubusercontent.com/koajs/koa/master/docs/api
+DOCS := public/index.md public/context.md public/request.md public/response.md
 
-RAW = https://raw.githubusercontent.com
+index.html: views/index.jade scripts/build.js pug-options.js package-lock.json $(DOCS)
+	@node scripts/build.js
 
-DOCS = public/index.md \
-  public/context.md \
-  public/request.md \
-  public/response.md \
-  public/guide.md
-
-index.html: views/index.jade $(DOCS)
-	@./node_modules/.bin/pug --obj pug-options.js $< -o .
-
-public/index.md:
-	curl -s $(RAW)/koajs/koa/master/docs/api/index.md \
-	  | ./rewrite.js > $@
-
-public/context.md:
-	curl -s $(RAW)/koajs/koa/master/docs/api/context.md \
-	  | ./rewrite.js > $@
-
-public/request.md:
-	curl -s $(RAW)/koajs/koa/master/docs/api/request.md \
-	  | ./rewrite.js > $@
-
-public/response.md:
-	curl -s $(RAW)/koajs/koa/master/docs/api/response.md \
-	  | ./rewrite.js > $@
-
-public/guide.md:
-	curl -s $(RAW)/koajs/koa/master/docs/guide.md \
-	  | ./rewrite.js > $@
+$(DOCS):
+	set -o pipefail; curl -fsSL "$(RAW)/$(@F)" | ./rewrite.js > "$@"
 
 clean:
-	rm -fr *.html $(DOCS)
+	$(RM) index.html $(DOCS)
 
+.DELETE_ON_ERROR:
 .PHONY: clean
